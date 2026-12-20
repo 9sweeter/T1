@@ -6,14 +6,14 @@ public class Member {
     private int memberId;
     private double fineBalance;
 
-    // Runs when I create a member without details
+    // Runs when I make member without details
     public Member() {
         this.name = "Unknown"; // Set the default name
         this.memberId = 0; // Set the default ID
         this.fineBalance = 0.0; // Start with no fine
     }
 
-    // Runs when I create a member with details
+    // Runs when I make a member with details
     public Member(String name, int memberId, double fineBalance) {
         this.name = name; // Save the name
         this.memberId = memberId; // Save the ID
@@ -65,7 +65,7 @@ public class Member {
         // Both checks need to pass
         if (amount > 0 && amount <= this.fineBalance) {
             this.fineBalance -= amount; // Take the payment off the balance
-            // Show the payment and what is left
+            // Show the payment and whats left
             System.out.println(this.name + " paid " + amount + ". Remaining: " + this.fineBalance);
         } else {
             // The payment is not valid

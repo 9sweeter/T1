@@ -7,7 +7,7 @@ public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in); // Set up keyboard input
 
-        // SECTION 1: CONSTRUCTORS
+        //  1: CONSTRUCTORS
         System.out.println("=== Constructors ===");
 
         // Make the default objects
@@ -20,7 +20,7 @@ public class Main {
         System.out.println("Default member: " + defaultMember.getName());
         System.out.println("Default library: " + defaultLibrary.getName());
 
-        // SECTION 2: USER INPUT
+        // 2: USER INPUT
         System.out.println("\n=== User input ===");
         System.out.print("Enter a book title: ");
 
@@ -29,10 +29,10 @@ public class Main {
         System.out.print("Enter the publication year: ");
         int year = scanner.nextInt(); // Read the year
 
-        // Make a book with the values entered
+        // Make a book with values entered
         Book userBook = new Book(title, year, true);
 
-        // SECTION 3: ALL BOOKS
+        // 3: ALL BOOKS
         System.out.println("\n=== All books ===");
 
         // Keep the books in an array
@@ -43,14 +43,14 @@ public class Main {
         };
 
         // Go through each book in the array
-        // Move to the next book each time
+        // Move to next book each time
         for (int i = 0; i < books.length; i++) {
             // Print this book's details
             System.out.println(books[i].getTitle() + " | year " + books[i].getYear()
                     + " | age " + books[i].getAge(2026) + " | available: " + books[i].isAvailable());
         }
 
-        // SECTION 4: BEFORE AND AFTER BORROWING
+        // 4. BEFORE AND AFTER BORROWING
         System.out.println("\n=== Before and after borrowing ===");
 
         // Check the first book before borrowing
@@ -65,7 +65,7 @@ public class Main {
         // Return the book
         books[0].giveBack();
 
-        // SECTION 5: MEMBERS AND FINES
+        //  5: MEMBERS AND FINES
         System.out.println("\n=== Members and fines ===");
 
         // Make a member called Ali
@@ -86,7 +86,7 @@ public class Main {
         // Check the balance after paying
         System.out.println("After payment: " + member.getFineBalance());
 
-        // SECTION 6: LIBRARY
+        // 6: LIBRARY
         System.out.println("\n=== Library ===");
 
         // Make a library
@@ -101,7 +101,7 @@ public class Main {
         // Show the library name and status
         System.out.println(library.getName() + " open: " + library.isOpen());
 
-        // SECTION 7: STATIC
+        // 7. STATIC
         System.out.println("\n=== Static ===");
 
         // Show how many books were created

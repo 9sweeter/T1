@@ -48,9 +48,9 @@ public class Library {
     // Check that the fine is not negative
     public void setFinePerDay(double finePerDay) {
         if (finePerDay >= 0) { // Check the amount
-            this.finePerDay = finePerDay; // Save the fine if it is okay
+            this.finePerDay = finePerDay; // Save the fine if its okay
         } else {
-            // Show an error message
+            // Show a error message
             System.out.println("Fine per day cannot be negative.");
         }
     }
@@ -64,10 +64,10 @@ public class Library {
         return daysLate * this.finePerDay;
     }
 
-    // Switch the library status
+    // Switch library status
     public void toggleOpen() {
         this.isOpen = !this.isOpen; // ! flips true and false
-        // Print if it is open or closed
+        // Print if it open or closed
         System.out.println(this.name + " is now " + (this.isOpen ? "open." : "closed."));
     }
 }

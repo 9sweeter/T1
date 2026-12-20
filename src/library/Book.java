@@ -11,10 +11,10 @@ public class Book {
 
     // Runs when I create a book without details
     public Book() {
-        this.title = "untitled"; // Set the default title
+        this.title = "untitled"; // Set default title
         setYear(2000); // Check the default year
         this.isAvailable = true; // Start as available
-        totalBooks++; // Add one to the count
+        totalBooks++; // Add one to count
     }
 
     // Runs when I create a book with details
@@ -41,7 +41,7 @@ public class Book {
         if (year >= 1450 && year <= 2026) {
             this.year = year; // Save the year
         } else {
-            // Show an error if the year is not okay
+            // Show an error if the year is not fine
             System.out.println("Invalid year: " + year + ". Must be between 1450 and 2026.");
         }
     }
