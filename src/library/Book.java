@@ -73,7 +73,7 @@ public class Book {
         }
     }
 
-    // Return the book
+    // Return book
     public void giveBack() {
         // ! means NOT, so this checks if it is borrowed
         if (!this.isAvailable) {

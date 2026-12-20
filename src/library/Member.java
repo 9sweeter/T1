@@ -13,7 +13,7 @@ public class Member {
         this.fineBalance = 0.0; // Start with no fine
     }
 
-    // Runs when I make a member with details
+    // Runs when I make member with details
     public Member(String name, int memberId, double fineBalance) {
         this.name = name; // Save the name
         this.memberId = memberId; // Save the ID

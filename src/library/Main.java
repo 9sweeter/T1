@@ -98,7 +98,7 @@ public class Main {
         // Switch the open/closed status
         library.toggleOpen();
 
-        // Show the library name and status
+        // Show library name and status
         System.out.println(library.getName() + " open: " + library.isOpen());
 
         // 7. STATIC

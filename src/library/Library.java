@@ -55,7 +55,7 @@ public class Library {
         }
     }
 
-    // Work out the fine
+    // Work out the\ fine
     public double calculateFine(int daysLate) {
         if (daysLate <= 0) { // No late days means no fine
             return 0.0; // Return zero
