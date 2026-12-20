@@ -10,9 +10,9 @@ public class Main {
         System.out.println("Count: " + Employee.getCount()); // static call: prints shared count
 
         // Second employee; setters change age and department after creation
-        Employee employeeOmar = new Employee("Omar", 35, "IT");
+        Employee employeeOmar = new Employee("Omar Bin Akbar", 35, "Advertisement");
         employeeOmar.setAge(36);                // change age with the setter
-        employeeOmar.setDepartment("Operations"); // change department with the setter
+        employeeOmar.setDepartment("Marketing"); // change department with the setter
         System.out.println(employeeOmar.getName());
         System.out.println(employeeOmar.getAge());
         System.out.println(employeeOmar.getDepartment());
@@ -21,7 +21,7 @@ public class Main {
 
         // Third employee; setName changes the name after creation
         Employee employeeMary = new Employee("Mary", 29, "HR");
-        employeeMary.setName("Mary Hassan");
+        employeeMary.setName("Maria Braun");
         System.out.println(employeeMary.getName());
         System.out.println(employeeMary.getAge());
         System.out.println(employeeMary.getDepartment());
