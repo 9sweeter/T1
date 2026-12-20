@@ -1,74 +1,74 @@
 package library;
 
 public class Member {
-    // These private fields store information belonging to each member.
+    // Member details
     private String name;
     private int memberId;
     private double fineBalance;
 
-    // DEFAULT CONSTRUCTOR: runs when another class writes new Member().
+    // Runs when I create a member without details
     public Member() {
-        this.name = "Unknown"; // Set the default member name.
-        this.memberId = 0; // Set the default member ID.
-        this.fineBalance = 0.0; // A new default member starts with no unpaid fine.
+        this.name = "Unknown"; // Set the default name
+        this.memberId = 0; // Set the default ID
+        this.fineBalance = 0.0; // Start with no fine
     }
 
-    // PARAMETERIZED CONSTRUCTOR: runs when name, ID, and balance are supplied.
+    // Runs when I create a member with details
     public Member(String name, int memberId, double fineBalance) {
-        this.name = name; // Store the supplied name in this object.
-        this.memberId = memberId; // Store the supplied ID in this object.
-        setFineBalance(fineBalance); // Use the setter so the starting balance is validated.
+        this.name = name; // Save the name
+        this.memberId = memberId; // Save the ID
+        setFineBalance(fineBalance); // Check the fine amount
     }
 
-    // GETTER: return this member's name to the caller.
+    // Get the name
     public String getName() {
         return this.name;
     }
 
-    // SETTER: replace this member's name with the supplied value.
+    // Change the name
     public void setName(String name) {
         this.name = name;
     }
 
-    // GETTER: return this member's ID.
+    // Get the member ID
     public int getMemberId() {
         return this.memberId;
     }
 
-    // SETTER: replace this member's ID with the supplied value.
+    // Change the member ID
     public void setMemberId(int memberId) {
         this.memberId = memberId;
     }
 
-    // GETTER: return the member's current fine balance.
+    // Get the fine balance
     public double getFineBalance() {
         return this.fineBalance;
     }
 
-    // SETTER WITH VALIDATION: only a zero or positive fine balance is accepted.
+    // Check that the fine is not negative
     public void setFineBalance(double fineBalance) {
-        if (fineBalance >= 0) { // Check that the supplied amount is not negative.
-            this.fineBalance = fineBalance; // Valid amount: save it in this member object.
+        if (fineBalance >= 0) { // Check the amount
+            this.fineBalance = fineBalance; // Save the amount if it is okay
         } else {
-            // Invalid amount: leave the existing balance unchanged and show an error.
+            // Show an error if it is not okay
             System.out.println("Fine balance cannot be negative.");
         }
     }
 
-    // CHECK METHOD: tell the caller whether this member owes any money.
+    // Check if the member owes money
     public boolean hasFines() {
-        return this.fineBalance > 0; // true if balance is above zero; otherwise false.
+        return this.fineBalance > 0; // True if the balance is above zero
     }
 
-    // PAYMENT ACTION: runs when another class calls member.payFine(amount).
+    // Pay some of the fine
     public void payFine(double amount) {
-        // && means BOTH conditions must pass: amount is positive and not above the balance.
+        // Both checks need to pass
         if (amount > 0 && amount <= this.fineBalance) {
-            this.fineBalance -= amount; // Subtract the payment from the amount owed.
-            // Print the member's name, payment amount, and balance remaining.
+            this.fineBalance -= amount; // Take the payment off the balance
+            // Show the payment and what is left
             System.out.println(this.name + " paid " + amount + ". Remaining: " + this.fineBalance);
         } else {
-            // This branch runs for zero, negative, or too-large payment amounts.
+            // The payment is not valid
             System.out.println("Invalid payment amount.");
         }
     }

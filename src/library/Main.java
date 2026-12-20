@@ -1,21 +1,21 @@
 package library;
 
-import java.util.Scanner; // Import Scanner so the program can read keyboard input.
+import java.util.Scanner; // Let me read keyboard input
 
 public class Main {
-    // Java starts running the program from this main method.
+    // The program starts here
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in); // Connect Scanner to keyboard input.
+        Scanner scanner = new Scanner(System.in); // Set up keyboard input
 
         // SECTION 1: CONSTRUCTORS
         System.out.println("=== Constructors ===");
 
-        // Each new statement creates an object and runs that class's default constructor.
+        // Make the default objects
         Book defaultBook = new Book();
         Member defaultMember = new Member();
         Library defaultLibrary = new Library();
 
-        // Call getters in the other classes to retrieve and print the stored information.
+        // Get the details and print them
         System.out.println("Default book: " + defaultBook.getTitle() + " (" + defaultBook.getYear() + ")");
         System.out.println("Default member: " + defaultMember.getName());
         System.out.println("Default library: " + defaultLibrary.getName());
@@ -24,28 +24,28 @@ public class Main {
         System.out.println("\n=== User input ===");
         System.out.print("Enter a book title: ");
 
-        String title = scanner.nextLine(); // Read the full title typed by the user.
+        String title = scanner.nextLine(); // Read the book title
 
         System.out.print("Enter the publication year: ");
-        int year = scanner.nextInt(); // Read the integer year typed by the user.
+        int year = scanner.nextInt(); // Read the year
 
-        // Create a Book using the user's values; this calls Book's parameterized constructor.
+        // Make a book with the values entered
         Book userBook = new Book(title, year, true);
 
         // SECTION 3: ALL BOOKS
         System.out.println("\n=== All books ===");
 
-        // Create an array that stores Book objects.
+        // Keep the books in an array
         Book[] books = {
-                new Book("Dune", 1965, true), // Create the first Book object.
-                new Book("Emma", 1815, true), // Create the second Book object.
-                userBook // Add the Book object created from the user's input.
+                new Book("Dune", 1965, true), // Add the first book
+                new Book("Emma", 1815, true), // Add the second book
+                userBook // Add the book entered by the user
         };
 
-        // LOOP: start at index 0; repeat while i is less than the array length.
-        // i++ increases i by one after each repetition, moving to the next book.
+        // Go through each book in the array
+        // Move to the next book each time
         for (int i = 0; i < books.length; i++) {
-            // books[i] selects the current Book; getters provide its details for printing.
+            // Print this book's details
             System.out.println(books[i].getTitle() + " | year " + books[i].getYear()
                     + " | age " + books[i].getAge(2026) + " | available: " + books[i].isAvailable());
         }
@@ -53,60 +53,60 @@ public class Main {
         // SECTION 4: BEFORE AND AFTER BORROWING
         System.out.println("\n=== Before and after borrowing ===");
 
-        // books[0] selects the first array item (Dune); show its status before borrowing.
+        // Check the first book before borrowing
         System.out.println("Before: " + books[0].getTitle() + " available: " + books[0].isAvailable());
 
-        // Call borrow() in Book.java; it checks availability and changes it to false.
+        // Borrow the first book
         books[0].borrow();
 
-        // Read the same book's status again; it should now be false.
+        // Check the status again
         System.out.println("After: " + books[0].getTitle() + " available: " + books[0].isAvailable());
 
-        // Call giveBack() in Book.java; it changes availability back to true.
+        // Return the book
         books[0].giveBack();
 
         // SECTION 5: MEMBERS AND FINES
         System.out.println("\n=== Members and fines ===");
 
-        // Create a Member object using its parameterized constructor.
+        // Make a member called Ali
         Member member = new Member("Ali", 101, 0.0);
 
-        // Read and print Ali's starting fine balance using the getter.
+        // Check the starting balance
         System.out.println("Before fine: " + member.getFineBalance());
 
-        // Change Ali's balance to 3.5 using the setter in Member.java.
+        // Set the fine to 3.5
         member.setFineBalance(3.5);
 
-        // hasFines() returns true because the balance (3.5) is greater than zero.
+        // Check if Ali owes money
         System.out.println("Has fines: " + member.hasFines());
 
-        // payFine(1.5) checks the payment and subtracts it if the amount is valid.
+        // Ali pays 1.5
         member.payFine(1.5);
 
-        // Read and print the balance remaining after the payment.
+        // Check the balance after paying
         System.out.println("After payment: " + member.getFineBalance());
 
         // SECTION 6: LIBRARY
         System.out.println("\n=== Library ===");
 
-        // Create a Library object using its parameterized constructor.
+        // Make a library
         Library library = new Library("Central Library", true, 0.5);
 
-        // calculateFine(4) returns 4 multiplied by the daily rate (0.5).
+        // Calculate the fine for 4 late days
         System.out.println("Fine for 4 days late: " + library.calculateFine(4));
 
-        // toggleOpen() reverses the current status: true (open) becomes false (closed).
+        // Switch the open/closed status
         library.toggleOpen();
 
-        // Use getters to print the library name and its updated status.
+        // Show the library name and status
         System.out.println(library.getName() + " open: " + library.isOpen());
 
         // SECTION 7: STATIC
         System.out.println("\n=== Static ===");
 
-        // Call the static method through the Book class; no Book object is needed.
+        // Show how many books were created
         System.out.println("Total books created: " + Book.getTotalBooks());
 
-        scanner.close(); // Close Scanner after all keyboard input is finished.
+        scanner.close(); // Close Scanner when finished
     }
 }
