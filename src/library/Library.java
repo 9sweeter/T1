@@ -1,73 +1,73 @@
 package library;
 
 public class Library {
-    // Library details
+    // These private fields store information about this library.
     private String name;
     private boolean isOpen;
     private double finePerDay;
 
-    // Runs when I create a library without details
+    // DEFAULT CONSTRUCTOR: runs when another class writes new Library().
     public Library() {
-        this.name = "City Library"; // Set the default name
-        this.isOpen = true; // Start as open
-        this.finePerDay = 0.5; // Set the default fine per day
+        this.name = "City Library"; // Set the default library name.
+        this.isOpen = true; // The default library starts open.
+        this.finePerDay = 0.5; // Set the default fine rate per late day.
     }
 
-    // Runs when I create a library with details
+    // PARAMETERIZED CONSTRUCTOR: runs when library details are supplied.
     public Library(String name, boolean isOpen, double finePerDay) {
-        this.name = name; // Save the name
-        this.isOpen = isOpen; // Save the open status
-        setFinePerDay(finePerDay); // Check the fine amount
+        this.name = name; // Store the supplied library name.
+        this.isOpen = isOpen; // Store the supplied opening status.
+        setFinePerDay(finePerDay); // Validate the supplied fine rate before saving it.
     }
 
-    // Get the library name
+    // GETTER: return the library's name.
     public String getName() {
         return this.name;
     }
 
-    // Change the library name
+    // SETTER: change the library's name.
     public void setName(String name) {
         this.name = name;
     }
 
-    // Check if the library is open
+    // GETTER: return whether the library is open.
     public boolean isOpen() {
         return this.isOpen;
     }
 
-    // Change the open status
+    // SETTER: change the library's open/closed status.
     public void setOpen(boolean open) {
         this.isOpen = open;
     }
 
-    // Get the fine per day
+    // GETTER: return the daily fine rate.
     public double getFinePerDay() {
         return this.finePerDay;
     }
 
-    // Check that the fine is not negative
+    // SETTER WITH VALIDATION: reject a negative daily fine rate.
     public void setFinePerDay(double finePerDay) {
-        if (finePerDay >= 0) { // Check the amount
-            this.finePerDay = finePerDay; // Save the fine if its okay
+        if (finePerDay >= 0) { // Check that the rate is zero or positive.
+            this.finePerDay = finePerDay; // Valid rate: store it in this Library object.
         } else {
-            // Show a error message
+            // Invalid rate: leave the old value unchanged and print an error.
             System.out.println("Fine per day cannot be negative.");
         }
     }
 
-    // Work out the\ fine
+    // CALCULATION METHOD: caller supplies the number of days the book is late.
     public double calculateFine(int daysLate) {
-        if (daysLate <= 0) { // No late days means no fine
-            return 0.0; // Return zero
+        if (daysLate <= 0) { // If there are no late days, there is no fine.
+            return 0.0; // Return immediately; the multiplication below is skipped.
         }
-        // Multiply late days by the daily fine
+        // For a positive number of late days, multiply days by this library's daily rate.
         return daysLate * this.finePerDay;
     }
 
-    // Switch library status
+    // TOGGLE ACTION: switch the current library status from open to closed or vice versa.
     public void toggleOpen() {
-        this.isOpen = !this.isOpen; // ! flips true and false
-        // Print if it open or closed
+        this.isOpen = !this.isOpen; // ! reverses the boolean: true becomes false, false becomes true.
+        // Ternary operator: if isOpen is true print "open."; otherwise print "closed."
         System.out.println(this.name + " is now " + (this.isOpen ? "open." : "closed."));
     }
 }

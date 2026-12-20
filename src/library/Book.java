@@ -1,92 +1,92 @@
 package library;
 
 public class Book {
-    // Book details
+    // These private fields store information for each individual book.
     private String title;
     private int year;
     private boolean isAvailable;
 
-    // Shared count for all books
+    // STATIC: one shared counter for the entire Book class, not one counter per book.
     private static int totalBooks = 0;
 
-    // Runs when I create a book without details
+    // DEFAULT CONSTRUCTOR: runs when another class writes new Book().
     public Book() {
-        this.title = "untitled"; // Set default title
-        setYear(2000); // Check the default year
-        this.isAvailable = true; // Start as available
-        totalBooks++; // Add one to count
+        this.title = "untitled"; // Store the default title in this new object.
+        setYear(2000); // Call the setter, which checks whether the year is valid.
+        this.isAvailable = true; // A book created this way starts as available.
+        totalBooks++; // Increase the shared count because one Book object was created.
     }
 
-    // Runs when I create a book with details
+    // PARAMETERIZED CONSTRUCTOR: runs when another class supplies all three values.
     public Book(String title, int year, boolean isAvailable) {
-        this.title = title; // Save the title
-        setYear(year); // Check and save the year
-        this.isAvailable = isAvailable; // Save the availability
-        totalBooks++; // Add one to the count
+        this.title = title; // Copy the supplied title into this object's title field.
+        setYear(year); // Send the supplied year through the validation method.
+        this.isAvailable = isAvailable; // Store the supplied availability status.
+        totalBooks++; // Count this newly created Book object too.
     }
 
-    // Get the title
+    // GETTER: another class calls getTitle() to read this book's title.
     public String getTitle() {
-        return this.title; // Send the title back
+        return this.title; // Send the title back to the line that called this method.
     }
 
-    // Get the year
+    // GETTER: return this book's publication year.
     public int getYear() {
         return this.year;
     }
 
-    // Check if the year is okay
+    // SETTER: receives a year and checks it before changing the field.
     public void setYear(int year) {
-        // Both checks need to be true
+        // && means both comparisons must be true for the year to be accepted.
         if (year >= 1450 && year <= 2026) {
-            this.year = year; // Save the year
+            this.year = year; // Valid year: save it in this Book object.
         } else {
-            // Show an error if the year is not fine
+            // Invalid year: do not assign it; print an error message instead.
             System.out.println("Invalid year: " + year + ". Must be between 1450 and 2026.");
         }
     }
 
-    // Check if the book is available
+    // Return the current availability status: true or false.
     public boolean isAvailable() {
         return this.isAvailable;
     }
 
-    // Change the availability
+    // Change the availability field to the value supplied by the caller.
     public void setAvailable(boolean available) {
         this.isAvailable = available;
     }
 
-    // Work out the book age
+    // Calculate the book's age using the current year supplied as an argument.
     public int getAge(int currentYear) {
-        return currentYear - this.year; // Current year minus book year
+        return currentYear - this.year; // Subtract publication year and return the result.
     }
 
-    // Borrow the book
+    // BORROW ACTION: runs when another class calls thisBook.borrow().
     public void borrow() {
-        // Check if it is available first
+        // Check the book's current status before allowing it to be borrowed.
         if (this.isAvailable) {
-            this.isAvailable = false; // Mark it as borrowed
-            System.out.println(this.title + " has been borroweed."); // Print a message
+            this.isAvailable = false; // It is now borrowed, so it is no longer available.
+            System.out.println(this.title + " has been borroweed."); // Print the existing confirmation message.
         } else {
-            // It is already borrowed
+            // This branch runs if the book was already unavailable.
             System.out.println(this.title + " is already borrowed.");
         }
     }
 
-    // Return book
+    // RETURN ACTION: runs when another class calls thisBook.giveBack().
     public void giveBack() {
-        // ! means NOT, so this checks if it is borrowed
+        // ! means NOT, so this condition is true when isAvailable is false.
         if (!this.isAvailable) {
-            this.isAvailable = true; // Mark it as available again
-            System.out.println(this.title + " has been returned."); // Print a message
+            this.isAvailable = true; // Mark the returned book as available again.
+            System.out.println(this.title + " has been returned."); // Confirm the return.
         } else {
-            // It was already available
+            // This branch runs if the book was already available.
             System.out.println(this.title + " was not borrowed.");
         }
     }
 
-    // Get the total number of books
+    // STATIC GETTER: call Book.getTotalBooks(); no individual Book object is required.
     public static int getTotalBooks() {
-        return totalBooks; // Send the count back
+        return totalBooks; // Return the shared number of Book objects created.
     }
 }
