@@ -1,0 +1,29 @@
+// reverse linked list
+
+import
+java.util.LinkedList; // makes class available
+import
+java.util.Collections;
+
+
+class Main {
+    public static void main(String[] args) {
+        Integer[] list = {4, 3, 2, 1};
+
+        LinkedList<Integer>
+        linkedList = new 
+            LinkedList<>();
+
+        for (Integer num :
+         list) {
+
+            linkedList.add(num); // adds elements to linklist
+         }
+
+        System.out.println(linkedList);
+
+        Collections.reverse(linkedList); // reverses the list
+
+        System.out.println(linkedList); //prints the list
+    }
+}
